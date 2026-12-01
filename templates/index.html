@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StegoLab Edu — Multi-Media Steganography, Watermarking &amp; Steganalysis Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50/40 to-sky-50/50 text-slate-800 text-base min-h-screen flex antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop"
+    class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+  <!-- Collapsible Left Icon-Sidebar -->
+  <aside id="sidebar"
+    class="fixed inset-y-0 left-0 z-40 w-72 bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-slate-100 border-r border-indigo-900/60 shadow-xl flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200">
+
+    <!-- Brand + Collapse Toggle -->
+    <div class="sidebar-header-row flex items-center justify-between gap-3 px-4 py-5 border-b border-white/10">
+      <div class="sidebar-brand-wrap flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center text-slate-950 font-mono font-extrabold text-lg shadow-md shrink-0">
+          SL
+        </div>
+        <div class="sidebar-brand-text min-w-0">
+          <div class="text-lg font-bold tracking-tight text-white truncate">StegoLab Edu</div>
+          <div class="text-sm text-cyan-300/90 font-medium truncate">Lab Kriptografi</div>
+        </div>
+      </div>
+
+      <!-- Desktop Collapse / Expand Button -->
+      <button type="button" id="sidebar-toggle-btn" title="Lipat / Perluas Sidebar" aria-label="Lipat atau perluas sidebar"
+        class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-200 hover:text-white border border-white/10 transition shrink-0">
+        <svg id="sidebar-collapse-icon" class="w-5 h-5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Mobile Drawer Close Button -->
+      <button type="button" id="mobile-close-btn" aria-label="Tutup menu"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 transition">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Sidebar Menu Items (8 Modules) -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5" role="tablist" aria-label="Navigasi Modul StegoLab Edu">
+      <div class="sidebar-section-heading px-3 pb-1 text-sm font-semibold uppercase tracking-wider text-slate-400">
+        Modul Praktikum
+      </div>
+
+      <button type="button" role="tab" data-tab="image" aria-selected="true"
+        class="tab-btn active w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21" />
+        </svg>
+        <span class="sidebar-label truncate">Gambar &amp; File</span>
+        <span class="sidebar-tooltip">Gambar &amp; File</span>
+      </button>
+
+      <button type="button" role="tab" data-tab="text" aria-selected="false"
+        class="tab-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="sidebar-label truncate">Teks (Zero-Width)</span>
+        <span class="sidebar-tooltip">Teks (Zero-Width)</span>
+      </button>
+
+      <button type="button" role="tab" data-tab="audio" aria-selected="false"
+        class="tab-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+        </svg>
+        <span class="sidebar-label truncate">Audio (WAV)</span>
+        <span class="sidebar-tooltip">Audio (WAV)</span>
+      </button>
+
+      <button type="button" role="tab" data-tab="video" aria-selected="false"
+        class="tab-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span class="sidebar-label truncate">Video (Lossless)</span>
+        <span class="sidebar-tooltip">Video (Lossless)</span>
+      </button>
+
+      <button type="button" role="tab" data-tab="watermark" aria-selected="false"
+        class="tab-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span class="sidebar-label truncate">Watermarking</span>
+        <span class="sidebar-tooltip">Watermarking</span>
+      </button>
+
+      <button type="button" role="tab" data-tab="steganalysis" aria-selected="false"
+        class="tab-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <span class="sidebar-label truncate">Steganalysis</span>
+        <span class="sidebar-tooltip">Steganalysis</span>
+      </button>
+
+      <button type="button" role="tab" data-tab="attack" aria-selected="false"
+        class="tab-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span class="sidebar-label truncate">Lab Uji Serangan</span>
+        <span class="sidebar-tooltip">Lab Uji Serangan</span>
+      </button>
+
+      <button type="button" role="tab" data-tab="learn" aria-selected="false"
+        class="tab-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-base font-semibold transition">
+        <svg class="w-6 h-6 shrink-0 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="sidebar-label truncate">Ringkasan Materi</span>
+        <span class="sidebar-tooltip">Ringkasan Materi</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer Info -->
+    <div class="sidebar-footer-text px-4 py-4 border-t border-white/10 space-y-1.5 text-sm text-slate-300 font-mono">
+      <div class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Packet: STG1 (13B + CRC32)</div>
+      <div class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Crypto: AES-256-GCM</div>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Clean Context Header (NOT a horizontal navbar) -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4 min-w-0">
+          <!-- Mobile Sidebar Toggle Button -->
+          <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-indigo-950 text-white hover:bg-indigo-900 shadow-sm shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="context-badge"
+                class="px-3 py-1 rounded-full text-sm font-semibold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                Spatial &amp; Frequency
+              </span>
+              <h1 id="context-title" class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+                Gambar &amp; Sembunyikan File
+              </h1>
+            </div>
+            <p id="context-desc" class="text-base text-slate-600 mt-1">
+              Sisipkan pesan UTF-8 atau berkas rahasia ke gambar RGB melalui metode LSB atau DCT 8&times;8 dengan output Lossless PNG.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="max-w-7xl w-full mx-auto px-6 py-8 flex-1">
+
+      <!-- ================================================================ -->
+      <!-- TAB 1: GAMBAR & FILE (IMAGE LSB, DCT & FILE-IN-IMAGE)            -->
+      <!-- ================================================================ -->
+      <section id="tab-image" class="tab-panel space-y-6">
+        <div class="inline-flex p-1.5 rounded-2xl bg-indigo-100/80 border border-indigo-200">
+          <button type="button" data-subtab-group="image" data-subtab="embed"
+            class="subtab-btn active px-5 py-2.5 rounded-xl text-base font-semibold transition">
+            Sisipkan (Embed)
+          </button>
+          <button type="button" data-subtab-group="image" data-subtab="extract"
+            class="subtab-btn px-5 py-2.5 rounded-xl text-base font-semibold transition">
+            Ekstrak (Extract)
+          </button>
+        </div>
+
+        <!-- SUB-TAB 1A: IMAGE / FILE EMBED -->
+        <div id="subtab-image-embed" data-subtab-panel="image" class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Sisipkan Pesan atau File</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Pilih tipe payload (<strong>Pesan Teks</strong> atau <strong>File Rahasia</strong>), tentukan metode, dan unduh Lossless PNG.
+              </p>
+            </div>
+
+            <form id="embed-form" class="space-y-5">
+              <!-- Payload Mode Selector -->
+              <div>
+                <span class="block text-base font-semibold text-slate-800 mb-2">Tipe Payload Rahasia</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="payload_kind" value="text" checked class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/30 transition text-center">
+                      <div class="text-base font-semibold text-slate-900">Pesan Teks</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="payload_kind" value="file" class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-500/30 transition text-center">
+                      <div class="text-base font-semibold text-slate-900">File Rahasia</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Cover Image -->
+              <div>
+                <label for="embed-image" class="block text-base font-semibold text-slate-800 mb-2">
+                  Gambar Cover <span class="text-sm font-normal text-slate-500">(Maks. 5 MB)</span>
+                </label>
+                <label for="embed-image"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-indigo-300 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition">
+                  <svg class="w-10 h-10 text-indigo-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="embed-file-label">
+                    Klik atau seret gambar ke sini
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">PNG, JPEG, BMP, WEBP (dikonversi ke RGB)</span>
+                  <input id="embed-image" name="image" type="file" accept="image/*" class="hidden" required />
+                </label>
+              </div>
+
+              <!-- Method Selection -->
+              <div id="embed-method-group">
+                <span class="block text-base font-semibold text-slate-800 mb-2">Metode Steganography</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="method" value="lsb" checked class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">LSB</div>
+                      <div class="text-sm text-slate-600">Spatial Domain</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer" id="embed-dct-label">
+                    <input type="radio" name="method" value="dct" id="embed-dct-radio" class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">DCT 8&times;8</div>
+                      <div class="text-sm text-slate-600">Tahan JPEG</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Live Capacity Bar -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-700">
+                    Kapasitas (<span id="capacity-method-badge" class="uppercase font-mono text-indigo-700">LSB</span>)
+                  </span>
+                  <span id="capacity-text" class="font-mono text-slate-600">Pilih gambar terlebih dahulu</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="capacity-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%;"></div>
+                </div>
+                <div id="capacity-dimensions" class="text-sm text-slate-600 font-mono hidden"></div>
+              </div>
+
+              <!-- Text Payload Input -->
+              <div id="embed-text-payload-box">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="embed-message" class="block text-base font-semibold text-slate-800">Pesan Rahasia (UTF-8)</label>
+                  <span id="message-byte-count" class="text-sm font-mono font-semibold text-indigo-700">0 byte</span>
+                </div>
+                <textarea id="embed-message" name="message" rows="3"
+                  placeholder="Masukkan teks rahasia yang akan disisipkan..."
+                  class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              </div>
+
+              <!-- File Payload Input -->
+              <div id="embed-file-payload-box" class="hidden space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="embed-secret-file" class="block text-base font-semibold text-slate-800">
+                    File Rahasia <span class="text-sm font-normal text-slate-500">(Maks. 2 MB)</span>
+                  </label>
+                  <span id="secret-file-byte-count" class="text-sm font-mono font-semibold text-indigo-700">0 byte</span>
+                </div>
+                <input id="embed-secret-file" name="file" type="file"
+                  class="block w-full text-base text-slate-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-indigo-100 file:text-indigo-800 hover:file:bg-indigo-200 border border-slate-300 rounded-xl p-2" />
+              </div>
+
+              <!-- AES-256-GCM Checkbox + Key -->
+              <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="embed-encrypt" name="encrypt" type="checkbox"
+                    class="mt-1 h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                  <div>
+                    <span class="text-base font-semibold text-slate-900">Enkripsi AES-256 sebelum Embed</span>
+                    <p class="text-sm text-slate-600">
+                      PBKDF2-HMAC-SHA256 + AES-256-GCM (overhead 44 byte: salt + nonce + tag).
+                    </p>
+                  </div>
+                </label>
+
+                <div>
+                  <label for="embed-key" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Kata Sandi / Kunci <span id="embed-key-hint" class="font-normal text-slate-500">(Opsional — acak indeks via SHA-256)</span>
+                  </label>
+                  <div class="relative">
+                    <input id="embed-key" name="key" type="password" autocomplete="off"
+                      placeholder="Kosongkan untuk mode sekuensial tanpa kunci"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <button type="button" data-toggle-password="embed-key"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 px-2 py-1">
+                      Lihat
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="embed-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+
+              <button type="submit" id="embed-submit-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed">
+                Sisipkan ke Gambar &amp; Hitung Metrik
+              </button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7 space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">MSE</div>
+                <div id="metric-mse" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Ideal mendekati 0</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-emerald-700">PSNR (Fidelity)</div>
+                <div id="metric-psnr" class="text-2xl md:text-3xl font-mono font-extrabold text-emerald-600 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Target &gt; 40 dB</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Payload</div>
+                <div id="metric-payload" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">+ 13B header</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-indigo-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-indigo-700">Security</div>
+                <div id="metric-security" class="text-base font-mono font-extrabold text-indigo-700 mt-2.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Mode proteksi</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Perbandingan Visual: Cover vs Stego</h3>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" id="toggle-bitplane-btn" disabled
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    Lihat LSB Bit-Plane
+                  </button>
+                  <a id="download-stego-btn" href="#" download="stego_output.png"
+                    class="hidden px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-semibold shadow-sm transition">
+                    Unduh Stego PNG (Lossless)
+                  </a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600">Cover Image (Asli)</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[240px]">
+                    <img id="cover-preview" alt="Pratinjau Cover" class="hidden max-h-72 object-contain" />
+                    <span id="cover-placeholder" class="text-sm text-slate-500">Belum ada gambar</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600" id="stego-preview-label">Stego Image (Lossless PNG)</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[240px]">
+                    <img id="stego-preview" alt="Pratinjau Stego" class="hidden max-h-72 object-contain" />
+                    <span id="stego-placeholder" class="text-sm text-slate-500">Hasil stego muncul di sini</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="embed-quick-actions" class="hidden pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 text-sm">
+                <span class="text-slate-600 font-medium">Lanjutkan pengujian dengan hasil ini:</span>
+                <button type="button" id="send-to-extract-btn"
+                  class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-semibold border border-indigo-200 transition">
+                  Kirim ke Sub-Tab Ekstrak &rarr;
+                </button>
+                <button type="button" id="send-to-steganalysis-btn"
+                  class="px-3.5 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 font-semibold border border-cyan-200 transition">
+                  Analisis di Steganalysis &rarr;
+                </button>
+                <button type="button" id="send-to-attack-btn"
+                  class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 font-semibold border border-red-200 transition">
+                  Uji di Lab Serangan &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 1B: IMAGE / FILE EXTRACT -->
+        <div id="subtab-image-extract" data-subtab-panel="image" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Ekstrak Pesan atau File</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Membaca header STG1, memverifikasi CRC32, dan mendekripsi AES-256-GCM secara otomatis bila aktif.
+              </p>
+            </div>
+
+            <form id="extract-form" class="space-y-5">
+              <div>
+                <span class="block text-base font-semibold text-slate-800 mb-2">Tipe Payload yang Diekstrak</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="extract_kind" value="text" checked class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/30 transition text-center">
+                      <div class="text-base font-semibold text-slate-900">Pesan Teks</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="extract_kind" value="file" class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-500/30 transition text-center">
+                      <div class="text-base font-semibold text-slate-900">File Rahasia (LSB)</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="extract-image" class="block text-base font-semibold text-slate-800 mb-2">
+                  Gambar Stego <span class="text-sm font-normal text-slate-500">(Disarankan PNG Lossless)</span>
+                </label>
+                <label for="extract-image"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-indigo-300 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition">
+                  <svg class="w-10 h-10 text-indigo-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="extract-file-label">
+                    Klik atau seret gambar stego ke sini
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">Maks. 5 MB</span>
+                  <input id="extract-image" name="image" type="file" accept="image/*" class="hidden" required />
+                </label>
+              </div>
+
+              <div id="extract-method-group">
+                <span class="block text-base font-semibold text-slate-800 mb-2">Metode Ekstraksi</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="method" value="lsb" checked class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">LSB</div>
+                      <div class="text-sm text-slate-600">Spatial Domain</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="method" value="dct" class="sr-only peer" />
+                    <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">DCT 8&times;8</div>
+                      <div class="text-sm text-slate-600">Frequency Domain</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="extract-key" class="block text-base font-semibold text-slate-800 mb-2">
+                  Kata Sandi / Kunci <span class="text-sm font-normal text-slate-500">(Sesuai saat embed)</span>
+                </label>
+                <div class="relative">
+                  <input id="extract-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kosongkan jika tanpa kunci"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <button type="button" data-toggle-password="extract-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="extract-submit-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                Ekstrak dari Gambar
+              </button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Hasil Ekstraksi Gambar</h3>
+                <span id="extract-status-badge" class="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-600">
+                  Menunggu Input
+                </span>
+              </div>
+
+              <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[190px]">
+                <img id="extract-preview" alt="Pratinjau Gambar Stego" class="hidden max-h-60 object-contain" />
+                <span id="extract-placeholder" class="text-sm text-slate-500">Pratinjau gambar stego</span>
+              </div>
+
+              <div id="extract-text-result-box" class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="text-base font-semibold text-slate-700">Pesan Rahasia Terdekode</label>
+                  <span id="extract-meta" class="text-sm font-mono text-slate-500"></span>
+                </div>
+                <textarea id="extract-output" rows="5" readonly
+                  placeholder="Pesan hasil ekstraksi akan tampil di sini..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base font-mono text-slate-800 focus:outline-none"></textarea>
+              </div>
+
+              <div id="extract-file-result-box" class="hidden p-5 rounded-2xl border border-emerald-300 bg-emerald-50 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="text-base font-bold text-emerald-900" id="extracted-file-name">berkas.txt</div>
+                    <div class="text-sm font-mono text-emerald-800 mt-0.5" id="extracted-file-info"></div>
+                  </div>
+                  <a id="download-extracted-file-btn" href="#" download="extracted_file"
+                    class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+                    Unduh Berkas Rahasia
+                  </a>
+                </div>
+              </div>
+
+              <div id="extract-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 2: TEKS (ZERO-WIDTH UNICODE) — VIOLET/PURPLE ACCENT          -->
+      <!-- ================================================================ -->
+      <section id="tab-text" class="tab-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Sisipkan ke Teks (Zero-Width)</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Menyembunyikan bit payload sebagai karakter tak terlihat (<code>\u200B</code> &amp; <code>\u200C</code>) di dalam teks cover biasa.
+              </p>
+            </div>
+
+            <form id="text-embed-form" class="space-y-4">
+              <div>
+                <label for="text-cover" class="block text-base font-semibold text-slate-800 mb-2">Teks Cover Normal</label>
+                <textarea id="text-cover" name="cover_text" rows="3" required
+                  placeholder="Contoh: Jadwal kuliah Kriptografi hari Senin pukul 08.00 WIB di ruang R302."
+                  class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+              </div>
+
+              <div>
+                <label for="text-secret" class="block text-base font-semibold text-slate-800 mb-2">Pesan Rahasia</label>
+                <textarea id="text-secret" name="message" rows="3" required
+                  placeholder="Masukkan pesan rahasia yang ingin disembunyikan..."
+                  class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+              </div>
+
+              <div class="p-4 rounded-xl bg-violet-50/70 border border-violet-200 space-y-3">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input id="text-encrypt" name="encrypt" type="checkbox"
+                    class="h-5 w-5 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />
+                  <span class="text-base font-semibold text-slate-900">Enkripsi AES-256-GCM sebelum Embed</span>
+                </label>
+
+                <div class="relative">
+                  <input id="text-embed-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kata sandi (wajib jika AES-256-GCM diaktifkan)"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                  <button type="button" data-toggle-password="text-embed-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-violet-700 hover:text-violet-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <div id="text-embed-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+
+              <button type="submit" id="text-embed-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                Buat Teks Stego Zero-Width
+              </button>
+            </form>
+
+            <div class="pt-4 border-t border-slate-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-base font-semibold text-slate-800">Hasil Teks Stego</span>
+                <span id="text-embed-stats" class="text-sm font-mono text-slate-500"></span>
+              </div>
+              <textarea id="text-stego-output" rows="3" readonly
+                placeholder="Hasil teks yang terlihat normal namun memuat karakter Zero-Width..."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base focus:outline-none"></textarea>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="copy-stego-text-btn" disabled
+                  class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                  Salin Teks Stego
+                </button>
+                <button type="button" id="send-text-to-extract-btn" disabled
+                  class="px-4 py-2.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                  Uji ke Ekstrak &rarr;
+                </button>
+                <span id="copy-feedback" class="text-sm text-emerald-700 font-semibold hidden">Tersalin!</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg md:text-xl font-bold text-slate-900">Ekstrak dari Teks (Zero-Width)</h2>
+                <p class="text-sm text-slate-500 mt-1">
+                  Deteksi karakter <code>\u200B/\u200C/\u200D</code> dan verifikasi CRC32.
+                </p>
+              </div>
+              <span id="text-extract-badge" class="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-600">
+                Menunggu Input
+              </span>
+            </div>
+
+            <form id="text-extract-form" class="space-y-4">
+              <div>
+                <label for="text-stego-input" class="block text-base font-semibold text-slate-800 mb-2">Teks Stego</label>
+                <textarea id="text-stego-input" name="stego_text" rows="5" required
+                  placeholder="Tempelkan teks yang diduga mengandung pesan Zero-Width..."
+                  class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+              </div>
+
+              <div>
+                <label for="text-extract-key" class="block text-base font-semibold text-slate-800 mb-2">
+                  Kata Sandi / Kunci <span class="text-sm font-normal text-slate-500">(Jika dienkripsi AES-256-GCM)</span>
+                </label>
+                <div class="relative">
+                  <input id="text-extract-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kosongkan jika tanpa enkripsi"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                  <button type="button" data-toggle-password="text-extract-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-violet-700 hover:text-violet-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <div id="text-extract-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+
+              <button type="submit" id="text-extract-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                Ekstrak Pesan dari Teks
+              </button>
+            </form>
+
+            <div class="pt-4 border-t border-slate-100 space-y-2">
+              <label class="text-base font-semibold text-slate-800">Pesan Rahasia Terdekode</label>
+              <textarea id="text-extract-output" rows="4" readonly
+                placeholder="Hasil ekstraksi pesan rahasia..."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base font-mono text-slate-800 focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 3: AUDIO (WAV LSB) — EMERALD/TEAL ACCENT                     -->
+      <!-- ================================================================ -->
+      <section id="tab-audio" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex p-1.5 rounded-2xl bg-emerald-100/80 border border-emerald-200">
+            <button type="button" data-subtab-group="audio" data-subtab="embed"
+              class="subtab-btn active px-5 py-2.5 rounded-xl text-base font-semibold transition">
+              Sisipkan (Embed WAV)
+            </button>
+            <button type="button" data-subtab-group="audio" data-subtab="extract"
+              class="subtab-btn px-5 py-2.5 rounded-xl text-base font-semibold transition">
+              Ekstrak (Extract WAV)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="/api/audio/sample" download="sample_stegolab.wav"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 shadow-sm transition">
+              Unduh Sample WAV (3 detik)
+            </a>
+            <button type="button" id="load-audio-sample-btn"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-semibold shadow-sm transition">
+              Gunakan Sample WAV Langsung
+            </button>
+          </div>
+        </div>
+
+        <div id="subtab-audio-embed" data-subtab-panel="audio" class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Sisipkan Pesan ke Audio WAV</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                LSB sampel PCM 16-bit tanpa kompresi dengan output Lossless <code>.wav</code>.
+              </p>
+            </div>
+
+            <form id="audio-embed-form" class="space-y-4">
+              <div>
+                <label for="audio-embed-file" class="block text-base font-semibold text-slate-800 mb-2">
+                  Berkas Audio Cover <span class="text-sm font-normal text-slate-500">(WAV PCM 16-bit, Maks. 20 MB)</span>
+                </label>
+                <label for="audio-embed-file"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-emerald-300 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50/50 transition">
+                  <svg class="w-10 h-10 text-emerald-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="audio-embed-file-label">
+                    Klik, seret file WAV, atau klik "Gunakan Sample WAV"
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">Hanya mendukung WAV PCM 16-bit (NONE)</span>
+                  <input id="audio-embed-file" name="audio" type="file" accept=".wav,audio/wav" class="hidden" required />
+                </label>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-700">Kapasitas Audio LSB</span>
+                  <span id="audio-capacity-text" class="font-mono text-slate-600">Pilih berkas WAV dahulu</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="audio-capacity-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%;"></div>
+                </div>
+                <div id="audio-meta-info" class="text-sm text-slate-600 font-mono hidden"></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="audio-embed-message" class="block text-base font-semibold text-slate-800">Pesan Rahasia (UTF-8)</label>
+                  <span id="audio-message-bytes" class="text-sm font-mono font-semibold text-emerald-700">0 byte</span>
+                </div>
+                <textarea id="audio-embed-message" name="message" rows="3" required
+                  placeholder="Masukkan pesan rahasia untuk disisipkan ke audio..."
+                  class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+
+              <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="audio-embed-encrypt" name="encrypt" type="checkbox"
+                    class="mt-1 h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+                  <div>
+                    <span class="text-base font-semibold text-slate-900">Enkripsi AES-256 sebelum Embed</span>
+                    <p class="text-sm text-slate-600">PBKDF2-HMAC-SHA256 + AES-256-GCM (+44 byte overhead).</p>
+                  </div>
+                </label>
+
+                <div class="relative">
+                  <input id="audio-embed-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kata sandi (opsional acak sampel, wajib jika AES aktif)"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <button type="button" data-toggle-password="audio-embed-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-emerald-700 hover:text-emerald-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <div id="audio-embed-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+
+              <button type="submit" id="audio-embed-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                Sisipkan ke Audio WAV
+              </button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Audio MSE</div>
+                <div id="audio-metric-mse" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Sampel PCM int16</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-emerald-700">SNR (Fidelity)</div>
+                <div id="audio-metric-snr" class="text-2xl md:text-3xl font-mono font-extrabold text-emerald-600 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Target ideal &gt; 55 dB</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-teal-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-teal-700">Security Layer</div>
+                <div id="audio-metric-security" class="text-base font-mono font-extrabold text-teal-700 mt-2.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Permutasi &amp; Enkripsi</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Pembanding Audio: Cover vs Stego</h3>
+                <a id="download-stego-audio-btn" href="#" download="stegolab_audio.wav"
+                  class="hidden px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-semibold shadow-sm transition">
+                  Unduh Stego WAV (Lossless)
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                  <div class="text-base font-semibold text-slate-700">Cover Audio (Asli)</div>
+                  <audio id="audio-cover-player" controls class="w-full"></audio>
+                </div>
+                <div class="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                  <div class="text-base font-semibold text-emerald-800">Stego Audio (Lossless WAV)</div>
+                  <audio id="audio-stego-player" controls class="w-full"></audio>
+                </div>
+              </div>
+
+              <div id="audio-quick-actions" class="hidden pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 text-sm">
+                <span class="text-slate-600 font-medium">Uji hasil audio stego ini:</span>
+                <button type="button" id="send-audio-to-extract-btn"
+                  class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200 transition">
+                  Kirim ke Sub-Tab Ekstrak WAV &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-audio-extract" data-subtab-panel="audio" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Ekstrak Pesan dari Audio WAV</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Unggah file WAV stego untuk membaca header STG1, memverifikasi CRC32, dan mendekripsi AES-256-GCM.
+              </p>
+            </div>
+
+            <form id="audio-extract-form" class="space-y-4">
+              <div>
+                <label for="audio-extract-file" class="block text-base font-semibold text-slate-800 mb-2">Berkas Audio Stego (.wav)</label>
+                <label for="audio-extract-file"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-emerald-300 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50/50 transition">
+                  <svg class="w-10 h-10 text-emerald-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="audio-extract-file-label">
+                    Klik atau seret berkas WAV stego ke sini
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">Maks. 20 MB</span>
+                  <input id="audio-extract-file" name="audio" type="file" accept=".wav,audio/wav" class="hidden" required />
+                </label>
+              </div>
+
+              <div>
+                <label for="audio-extract-key" class="block text-base font-semibold text-slate-800 mb-2">Kata Sandi / Kunci</label>
+                <div class="relative">
+                  <input id="audio-extract-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kosongkan jika tanpa kunci"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <button type="button" data-toggle-password="audio-extract-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-emerald-700 hover:text-emerald-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="audio-extract-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-base font-semibold shadow-md transition">
+                Ekstrak Pesan Audio
+              </button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Hasil Ekstraksi Audio</h3>
+                <span id="audio-extract-badge" class="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-600">
+                  Menunggu Input
+                </span>
+              </div>
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="text-base font-semibold text-slate-700">Pesan Rahasia Terdekode</label>
+                  <span id="audio-extract-meta" class="text-sm font-mono text-slate-500"></span>
+                </div>
+                <textarea id="audio-extract-output" rows="6" readonly
+                  placeholder="Pesan hasil ekstraksi audio akan tampil di sini..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base font-mono text-slate-800 focus:outline-none"></textarea>
+              </div>
+              <div id="audio-extract-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 4: VIDEO (LOSSLESS FRAME LSB) — AMBER/ORANGE ACCENT          -->
+      <!-- ================================================================ -->
+      <section id="tab-video" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex p-1.5 rounded-2xl bg-amber-100/80 border border-amber-200">
+            <button type="button" data-subtab-group="video" data-subtab="embed"
+              class="subtab-btn active px-5 py-2.5 rounded-xl text-base font-semibold transition">
+              Sisipkan (Embed Video)
+            </button>
+            <button type="button" data-subtab-group="video" data-subtab="extract"
+              class="subtab-btn px-5 py-2.5 rounded-xl text-base font-semibold transition">
+              Ekstrak (Extract Video)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="/api/video/sample" download="sample_stegolab.avi"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 shadow-sm transition">
+              Unduh Sample Video (2 detik)
+            </a>
+            <button type="button" id="load-video-sample-btn"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white text-sm font-semibold shadow-sm transition">
+              Gunakan Sample Video Langsung
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-base leading-relaxed">
+          <strong>Catatan Akademik (Mengapa Output <code>.avi</code> Lossless dan Bukan <code>.mp4</code>?):</strong>
+          Codec lossy seperti H.264/MP4 melakukan kuantisasi DCT antar-frame yang menghancurkan bit LSB piksel. StegoLab Edu memakai codec <strong>Lossless</strong> (<code>FFV1</code> / fallback <code>HFYU</code>) dalam kontainer <code>.avi</code> agar bit pesan tetap utuh 100%.
+        </div>
+
+        <div id="subtab-video-embed" data-subtab-panel="video" class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Sisipkan Pesan ke Video Frame</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Bit disisipkan berurutan mulai Frame 0 dan berlanjut ke frame berikutnya bila payload besar.
+              </p>
+            </div>
+
+            <form id="video-embed-form" class="space-y-4">
+              <div>
+                <label for="video-embed-file" class="block text-base font-semibold text-slate-800 mb-2">
+                  Berkas Video Cover <span class="text-sm font-normal text-slate-500">(Maks. 20 MB)</span>
+                </label>
+                <label for="video-embed-file"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-amber-300 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-amber-500 hover:bg-amber-50/50 transition">
+                  <svg class="w-10 h-10 text-amber-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="video-embed-file-label">
+                    Klik, seret video (.avi/.mp4), atau klik "Gunakan Sample Video"
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">Output dikodekan ulang sebagai Lossless AVI</span>
+                  <input id="video-embed-file" name="video" type="file" accept="video/*,.avi" class="hidden" required />
+                </label>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-700">Kapasitas Video Frame LSB</span>
+                  <span id="video-capacity-text" class="font-mono text-slate-600">Pilih video dahulu</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="video-capacity-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%;"></div>
+                </div>
+                <div id="video-meta-info" class="text-sm text-slate-600 font-mono hidden"></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="video-embed-message" class="block text-base font-semibold text-slate-800">Pesan Rahasia (UTF-8)</label>
+                  <span id="video-message-bytes" class="text-sm font-mono font-semibold text-amber-700">0 byte</span>
+                </div>
+                <textarea id="video-embed-message" name="message" rows="3" required
+                  placeholder="Masukkan pesan rahasia untuk disisipkan ke frame video..."
+                  class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+              </div>
+
+              <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="video-embed-encrypt" name="encrypt" type="checkbox"
+                    class="mt-1 h-5 w-5 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+                  <div>
+                    <span class="text-base font-semibold text-slate-900">Enkripsi AES-256 sebelum Embed</span>
+                    <p class="text-sm text-slate-600">PBKDF2-HMAC-SHA256 + AES-256-GCM (+44 byte overhead).</p>
+                  </div>
+                </label>
+
+                <div class="relative">
+                  <input id="video-embed-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kata sandi (opsional acak piksel per frame, wajib jika AES aktif)"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button type="button" data-toggle-password="video-embed-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-amber-700 hover:text-amber-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <div id="video-embed-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+
+              <button type="submit" id="video-embed-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                Sisipkan ke Video Lossless (.avi)
+              </button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7 space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Rata-rata MSE</div>
+                <div id="video-metric-mse" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Frame diubah</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-emerald-700">PSNR (Fidelity)</div>
+                <div id="video-metric-psnr" class="text-2xl md:text-3xl font-mono font-extrabold text-emerald-600 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Target &gt; 45 dB</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Frame Diubah</div>
+                <div id="video-metric-frames" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Sisanya utuh</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-amber-700">Codec</div>
+                <div id="video-metric-codec" class="text-2xl font-mono font-extrabold text-amber-700 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Lossless AVI</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Hasil Video Stego Lossless (.avi)</h3>
+                <a id="download-stego-video-btn" href="#" download="stegolab_video.avi"
+                  class="hidden px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-semibold shadow-sm transition">
+                  Unduh Stego Video (.avi Lossless)
+                </a>
+              </div>
+
+              <div id="video-result-summary" class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-base text-slate-700 font-mono">
+                Unggah atau muat sample video lalu klik "Sisipkan ke Video Lossless (.avi)" untuk menghasilkan berkas stego.
+              </div>
+
+              <div id="video-quick-actions" class="hidden pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 text-sm">
+                <span class="text-slate-600 font-medium">Verifikasi hasil video stego:</span>
+                <button type="button" id="send-video-to-extract-btn"
+                  class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold border border-amber-200 transition">
+                  Kirim ke Sub-Tab Ekstrak Video &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-video-extract" data-subtab-panel="video" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Ekstrak Pesan dari Video Lossless</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Membaca bit LSB frame video via OpenCV, memverifikasi header STG1 + CRC32, dan mendekripsi AES-256-GCM.
+              </p>
+            </div>
+
+            <form id="video-extract-form" class="space-y-4">
+              <div>
+                <label for="video-extract-file" class="block text-base font-semibold text-slate-800 mb-2">Berkas Video Stego (.avi)</label>
+                <label for="video-extract-file"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-amber-300 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-amber-500 hover:bg-amber-50/50 transition">
+                  <svg class="w-10 h-10 text-amber-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="video-extract-file-label">
+                    Klik atau seret berkas .avi stego ke sini
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">Maks. 20 MB</span>
+                  <input id="video-extract-file" name="video" type="file" accept="video/*,.avi" class="hidden" required />
+                </label>
+              </div>
+
+              <div>
+                <label for="video-extract-key" class="block text-base font-semibold text-slate-800 mb-2">Kata Sandi / Kunci</label>
+                <div class="relative">
+                  <input id="video-extract-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kosongkan jika tanpa kunci"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button type="button" data-toggle-password="video-extract-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-amber-700 hover:text-amber-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="video-extract-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white text-base font-semibold shadow-md transition">
+                Ekstrak Pesan Video
+              </button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Hasil Ekstraksi Video</h3>
+                <span id="video-extract-badge" class="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-600">
+                  Menunggu Input
+                </span>
+              </div>
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="text-base font-semibold text-slate-700">Pesan Rahasia Terdekode</label>
+                  <span id="video-extract-meta" class="text-sm font-mono text-slate-500"></span>
+                </div>
+                <textarea id="video-extract-output" rows="6" readonly
+                  placeholder="Pesan hasil ekstraksi video akan tampil di sini..."
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base font-mono text-slate-800 focus:outline-none"></textarea>
+              </div>
+              <div id="video-extract-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 5: WATERMARKING — ROSE/PINK ACCENT                           -->
+      <!-- ================================================================ -->
+      <section id="tab-watermark" class="tab-panel hidden space-y-6">
+        <div class="inline-flex p-1.5 rounded-2xl bg-rose-100/80 border border-rose-200">
+          <button type="button" data-subtab-group="watermark" data-subtab="patchwork"
+            class="subtab-btn active px-5 py-2.5 rounded-xl text-base font-semibold transition">
+            Patchwork (Statistik 1-Bit)
+          </button>
+          <button type="button" data-subtab-group="watermark" data-subtab="logo"
+            class="subtab-btn px-5 py-2.5 rounded-xl text-base font-semibold transition">
+            Logo Watermark (Invisible 48&times;48)
+          </button>
+        </div>
+
+        <!-- SUB-TAB 5A: PATCHWORK -->
+        <div id="subtab-watermark-patchwork" data-subtab-panel="watermark" class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-4">
+              <div>
+                <h2 class="text-lg md:text-xl font-bold text-slate-900">Sisipkan Watermark Patchwork</h2>
+                <p class="text-sm text-slate-500 mt-1">
+                  Memilih pasangan piksel acak (A<sub>i</sub>, B<sub>i</sub>) via SHA-256 PRNG, lalu menambah +&delta; pada A dan -&delta; pada B.
+                </p>
+              </div>
+              <form id="pw-embed-form" class="space-y-4">
+                <div>
+                  <label for="pw-embed-image" class="block text-base font-semibold text-slate-800 mb-2">Gambar Host (Maks. 5 MB)</label>
+                  <input id="pw-embed-image" name="image" type="file" accept="image/*" required
+                    class="block w-full text-base text-slate-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-rose-100 file:text-rose-800 hover:file:bg-rose-200 border border-slate-300 rounded-xl p-2" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label for="pw-pairs" class="block text-sm font-semibold text-slate-700 mb-1.5">Pasangan (N)</label>
+                    <input id="pw-pairs" name="num_pairs" type="number" min="100" max="50000" value="10000"
+                      class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-mono" />
+                  </div>
+                  <div>
+                    <label for="pw-delta" class="block text-sm font-semibold text-slate-700 mb-1.5">Delta (&delta;)</label>
+                    <input id="pw-delta" name="delta" type="number" min="1" max="20" value="3"
+                      class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-mono" />
+                  </div>
+                </div>
+                <div>
+                  <label for="pw-embed-key" class="block text-base font-semibold text-slate-800 mb-2">Kunci Rahasia Patchwork (Wajib)</label>
+                  <input id="pw-embed-key" name="key" type="text" required placeholder="Contoh: hak-cipta-2026"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base" />
+                </div>
+                <div id="pw-embed-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+                <button type="submit" id="pw-embed-btn"
+                  class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                  Sisipkan Patchwork &amp; Visualisasikan Patch
+                </button>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-4">
+              <div>
+                <h2 class="text-lg md:text-xl font-bold text-slate-900">Verifikasi Watermark Patchwork</h2>
+                <p class="text-sm text-slate-500 mt-1">
+                  Menghitung rata-rata selisih <code>mean(A - B)</code> terhadap ambang batas <code>0.85 &times; &delta;</code>.
+                </p>
+              </div>
+              <form id="pw-verify-form" class="space-y-4">
+                <div>
+                  <label for="pw-verify-image" class="block text-base font-semibold text-slate-800 mb-2">Gambar Uji (PNG/JPEG)</label>
+                  <input id="pw-verify-image" name="image" type="file" accept="image/*" required
+                    class="block w-full text-base text-slate-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-slate-100 file:text-slate-800 border border-slate-300 rounded-xl p-2" />
+                </div>
+                <div>
+                  <label for="pw-verify-key" class="block text-base font-semibold text-slate-800 mb-2">Kunci Verifikasi (Wajib)</label>
+                  <input id="pw-verify-key" name="key" type="text" required placeholder="Masukkan kunci Patchwork"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base" />
+                </div>
+                <div id="pw-verify-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+                <button type="submit" id="pw-verify-btn"
+                  class="w-full px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-base font-semibold shadow-md transition">
+                  Verifikasi Keberadaan Watermark
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-emerald-700">PSNR Embed</div>
+                <div id="pw-psnr" class="text-2xl md:text-3xl font-mono font-extrabold text-emerald-600 mt-1.5">&mdash;</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Skor Mean(A-B)</div>
+                <div id="pw-score" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Threshold</div>
+                <div id="pw-threshold" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-700 mt-1.5">&mdash;</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-rose-200/80 p-5 shadow-sm flex flex-col justify-between">
+                <div class="text-sm font-semibold text-rose-700">Status Deteksi</div>
+                <span id="pw-status-badge" class="mt-2 px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 w-fit">
+                  Belum Diuji
+                </span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Hasil Watermark &amp; Peta Patch (Hijau = A, Merah = B)</h3>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" id="pw-send-verify-btn" class="hidden px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800">
+                    Kirim ke Verifikasi &rarr;
+                  </button>
+                  <button type="button" id="pw-send-attack-btn" class="hidden px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-sm font-semibold text-red-800">
+                    Uji Serangan &rarr;
+                  </button>
+                  <a id="pw-download-btn" href="#" download="stegolab_patchwork.png"
+                    class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+                    Unduh PNG
+                  </a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600">Gambar Ber-Watermark</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[230px]">
+                    <img id="pw-result-img" alt="Watermarked Patchwork" class="hidden max-h-64 object-contain" />
+                    <span id="pw-result-ph" class="text-sm text-slate-500">Hasil watermark muncul di sini</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600">Visualisasi Sebaran Patch A &amp; B</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[230px]">
+                    <img id="pw-overlay-img" alt="Overlay Patchwork" class="hidden max-h-64 object-contain" />
+                    <span id="pw-overlay-ph" class="text-sm text-slate-500">Sebaran patch A/B muncul di sini</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 5B: INVISIBLE LOGO WATERMARK -->
+        <div id="subtab-watermark-logo" data-subtab-panel="watermark" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-lg md:text-xl font-bold text-slate-900">Sisipkan Logo Biner (48&times;48)</h2>
+                  <p class="text-sm text-slate-500 mt-1">
+                    Menyisipkan logo monokrom 48&times;48 (2.304 bit) ke LSB gambar host (demo Slide 22b).
+                  </p>
+                </div>
+                <button type="button" id="use-sample-logo-btn"
+                  class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-sm font-semibold">
+                  Pakai Sample Logo
+                </button>
+              </div>
+
+              <form id="logo-embed-form" class="space-y-4">
+                <div>
+                  <label for="logo-host-image" class="block text-base font-semibold text-slate-800 mb-2">Gambar Host (Maks. 5 MB)</label>
+                  <input id="logo-host-image" name="image" type="file" accept="image/*" required
+                    class="block w-full text-base text-slate-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-rose-100 file:text-rose-800 border border-slate-300 rounded-xl p-2" />
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="flex-1 min-w-0">
+                    <label for="logo-file-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                      Logo Kustom <span class="font-normal text-slate-500">(Opsional — default "W")</span>
+                    </label>
+                    <input id="logo-file-input" name="logo" type="file" accept="image/*"
+                      class="block w-full text-sm text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-slate-100 file:text-slate-800 border border-slate-300 rounded-xl p-1.5" />
+                  </div>
+                  <img id="sample-logo-thumb" src="/api/watermark/logo/sample" alt="Sample Logo W"
+                    class="w-16 h-16 rounded-xl border border-slate-300 bg-slate-900 pixelated-logo shrink-0" />
+                </div>
+                <div>
+                  <label for="logo-embed-key" class="block text-base font-semibold text-slate-800 mb-2">Kata Sandi / Kunci (Opsional)</label>
+                  <input id="logo-embed-key" name="key" type="text" placeholder="Kosongkan untuk urutan standar"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base" />
+                </div>
+                <div id="logo-embed-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+                <button type="submit" id="logo-embed-btn"
+                  class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                  Sisipkan Logo Watermark
+                </button>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-4">
+              <div>
+                <h2 class="text-lg md:text-xl font-bold text-slate-900">Ekstrak Logo &amp; Hitung BER / NC</h2>
+                <p class="text-sm text-slate-500 mt-1">
+                  Mengekstrak logo 48&times;48 dan menghitung Bit Error Rate (BER) &amp; Normalized Correlation (NC).
+                </p>
+              </div>
+              <form id="logo-extract-form" class="space-y-4">
+                <div>
+                  <label for="logo-extract-image" class="block text-base font-semibold text-slate-800 mb-2">Gambar Ber-Watermark</label>
+                  <input id="logo-extract-image" name="image" type="file" accept="image/*" required
+                    class="block w-full text-base text-slate-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-slate-100 file:text-slate-800 border border-slate-300 rounded-xl p-2" />
+                </div>
+                <div>
+                  <label for="logo-extract-key" class="block text-base font-semibold text-slate-800 mb-2">Kata Sandi / Kunci</label>
+                  <input id="logo-extract-key" name="key" type="text" placeholder="Sesuai saat penyisipan"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base" />
+                </div>
+                <label class="flex items-center gap-3 text-base text-slate-700 cursor-pointer">
+                  <input id="logo-use-sample-ref" type="checkbox" checked class="h-5 w-5 rounded border-slate-300 text-rose-600" />
+                  Bandingkan dengan Sample Logo ("W") untuk BER &amp; NC
+                </label>
+                <div id="logo-extract-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+                <button type="submit" id="logo-extract-btn"
+                  class="w-full px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-base font-semibold shadow-md transition">
+                  Ekstrak Logo Watermark
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-emerald-700">PSNR Host</div>
+                <div id="logo-psnr" class="text-2xl md:text-3xl font-mono font-extrabold text-emerald-600 mt-1.5">&mdash;</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">BER</div>
+                <div id="logo-ber" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">0.0000 = sempurna</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-rose-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-rose-700">NC (Korelasi)</div>
+                <div id="logo-nc" class="text-2xl md:text-3xl font-mono font-extrabold text-rose-600 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">1.0000 = identik</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Dimensi</div>
+                <div class="text-2xl md:text-3xl font-mono font-extrabold text-slate-800 mt-1.5">48&times;48</div>
+                <div class="text-sm text-slate-500 mt-1">2.304 bit</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg md:text-xl font-bold text-slate-900">Hasil Gambar &amp; Logo Terekstrak</h3>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" id="logo-send-extract-btn" class="hidden px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800">
+                    Kirim ke Ekstrak &rarr;
+                  </button>
+                  <button type="button" id="logo-send-attack-btn" class="hidden px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-sm font-semibold text-red-800">
+                    Uji Serangan &rarr;
+                  </button>
+                  <a id="logo-download-btn" href="#" download="stegolab_logo_watermark.png"
+                    class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+                    Unduh PNG
+                  </a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600">Gambar Ber-Watermark</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[230px]">
+                    <img id="logo-host-result" alt="Host dengan Logo Watermark" class="hidden max-h-64 object-contain" />
+                    <span id="logo-host-ph" class="text-sm text-slate-500">Hasil gambar muncul di sini</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600">Logo 48&times;48 Hasil Ekstraksi</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-900 flex items-center justify-center overflow-hidden min-h-[230px]">
+                    <img id="logo-extracted-img" alt="Logo Hasil Ekstraksi" class="hidden w-44 h-44 pixelated-logo border border-slate-700" />
+                    <span id="logo-extracted-ph" class="text-sm text-slate-400">Logo terekstrak muncul di sini</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 6: STEGANALYSIS — CYAN/SKY ACCENT                            -->
+      <!-- ================================================================ -->
+      <section id="tab-steganalysis" class="tab-panel hidden">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5 h-fit">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Steganalysis LSB Dasar</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Inspeksi Bit-Plane ke-0 (RGB, R, G, B) dan uji statistik <strong>Chi-Square Pair-of-Values (PoV)</strong>.
+              </p>
+            </div>
+
+            <form id="steganalysis-form" class="space-y-4">
+              <div>
+                <label for="stega-image" class="block text-base font-semibold text-slate-800 mb-2">
+                  Gambar Uji <span class="text-sm font-normal text-slate-500">(Maks. 5 MB)</span>
+                </label>
+                <label for="stega-image"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-cyan-400 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-cyan-600 hover:bg-cyan-50/50 transition">
+                  <svg class="w-10 h-10 text-cyan-600 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="stega-file-label">
+                    Klik atau seret gambar PNG/foto ke sini
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">Bandingkan bersih vs LSB berurutan vs acak kunci</span>
+                  <input id="stega-image" name="image" type="file" accept="image/*" class="hidden" required />
+                </label>
+              </div>
+
+              <div id="stega-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+
+              <button type="submit" id="stega-submit-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-600 hover:from-cyan-700 hover:to-sky-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                Analisis Bit-Plane &amp; Chi-Square PoV
+              </button>
+            </form>
+
+            <div id="stega-verdict-card" class="hidden rounded-2xl border p-5 space-y-2">
+              <div class="text-sm font-bold uppercase tracking-wide">Kesimpulan Steganalysis</div>
+              <div id="stega-verdict-title" class="text-base font-extrabold"></div>
+              <p id="stega-verdict-desc" class="text-sm leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="xl:col-span-8 space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Top 15% p-value</div>
+                <div id="stega-top-pval" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">&ge;0.7 = curiga</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Full p-value</div>
+                <div id="stega-full-pval" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">PoV global</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-cyan-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-cyan-700">Top LSB Ratio</div>
+                <div id="stega-top-ratio" class="text-2xl md:text-3xl font-mono font-extrabold text-cyan-700 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Bit-1 atas</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-cyan-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-cyan-700">Full LSB Ratio</div>
+                <div id="stega-full-ratio" class="text-2xl md:text-3xl font-mono font-extrabold text-cyan-700 mt-1.5">&mdash;</div>
+                <div class="text-sm text-slate-500 mt-1">Bit-1 global</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <h3 class="text-lg md:text-xl font-bold text-slate-900">Visualisasi LSB Bit-Plane (0 &rarr; Hitam, 1 &rarr; Putih)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-700">Combined RGB Bit-Plane</div>
+                  <div class="rounded-2xl border border-slate-200 bg-slate-950 flex items-center justify-center min-h-[190px] overflow-hidden">
+                    <img id="stega-bp-combined" alt="Combined LSB Bitplane" class="hidden max-h-56 object-contain" />
+                    <span class="stega-ph text-sm text-slate-400">Belum dianalisis</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-rose-700">Kanal Red (R) Bit-Plane</div>
+                  <div class="rounded-2xl border border-slate-200 bg-slate-950 flex items-center justify-center min-h-[190px] overflow-hidden">
+                    <img id="stega-bp-red" alt="Red LSB Bitplane" class="hidden max-h-56 object-contain" />
+                    <span class="stega-ph text-sm text-slate-400">Belum dianalisis</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-emerald-700">Kanal Green (G) Bit-Plane</div>
+                  <div class="rounded-2xl border border-slate-200 bg-slate-950 flex items-center justify-center min-h-[190px] overflow-hidden">
+                    <img id="stega-bp-green" alt="Green LSB Bitplane" class="hidden max-h-56 object-contain" />
+                    <span class="stega-ph text-sm text-slate-400">Belum dianalisis</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-sky-700">Kanal Blue (B) Bit-Plane</div>
+                  <div class="rounded-2xl border border-slate-200 bg-slate-950 flex items-center justify-center min-h-[190px] overflow-hidden">
+                    <img id="stega-bp-blue" alt="Blue LSB Bitplane" class="hidden max-h-56 object-contain" />
+                    <span class="stega-ph text-sm text-slate-400">Belum dianalisis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 7: LAB UJI SERANGAN — RED/CORAL ACCENT                       -->
+      <!-- ================================================================ -->
+      <section id="tab-attack" class="tab-panel hidden">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+            <div>
+              <h2 class="text-lg md:text-xl font-bold text-slate-900">Lab Uji Serangan (Robustness)</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Uji ketahanan metode <strong>LSB</strong>, <strong>DCT</strong>, <strong>Patchwork</strong>, dan <strong>Logo</strong> terhadap berbagai distorsi sinyal.
+              </p>
+            </div>
+
+            <form id="attack-form" class="space-y-4">
+              <div>
+                <label for="attack-image" class="block text-base font-semibold text-slate-800 mb-2">
+                  Gambar Stego / Watermarked <span class="text-sm font-normal text-slate-500">(Maks. 5 MB)</span>
+                </label>
+                <label for="attack-image"
+                  class="drop-zone flex flex-col items-center justify-center border-2 border-dashed border-red-300 rounded-2xl min-h-[150px] p-6 text-center cursor-pointer hover:border-red-500 hover:bg-red-50/40 transition">
+                  <svg class="w-10 h-10 text-red-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span class="text-base font-semibold text-slate-700" id="attack-file-label">
+                    Klik atau seret gambar uji ke sini
+                  </span>
+                  <span class="text-sm text-slate-500 mt-1">Gunakan output PNG dari Gambar atau Watermarking</span>
+                  <input id="attack-image" name="image" type="file" accept="image/*" class="hidden" required />
+                </label>
+              </div>
+
+              <div>
+                <label for="attack-type-select" class="block text-base font-semibold text-slate-800 mb-2">Jenis Serangan (Distorsi)</label>
+                <select id="attack-type-select" name="attack_type"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-red-500">
+                  <option value="jpeg">Kompresi JPEG (Quality 10&ndash;95)</option>
+                  <option value="noise">Derau Gaussian / Noise (Sigma 1&ndash;25)</option>
+                  <option value="brightness">Pergeseran Kecerahan / Brightness (-50 s.d. +50)</option>
+                  <option value="resize">Skala Ulang / Resize (50%&ndash;95%)</option>
+                </select>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="attack-param-slider" id="attack-param-label" class="text-base font-semibold text-slate-800">
+                    Kualitas Kompresi JPEG
+                  </label>
+                  <span id="attack-param-value" class="px-3 py-1 rounded-lg bg-red-100 text-red-800 font-mono text-sm font-bold">
+                    70%
+                  </span>
+                </div>
+                <input id="attack-param-slider" type="range" min="10" max="95" step="1" value="70"
+                  class="w-full accent-red-600 cursor-pointer" />
+                <div id="attack-param-hints" class="flex justify-between text-sm text-slate-500 font-mono">
+                  <span>10 (Agresif)</span>
+                  <span>50 (Sedang)</span>
+                  <span>95 (Ringan)</span>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-base font-semibold text-slate-800 mb-2">Metode pada Gambar</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="method" value="lsb" checked class="sr-only peer" />
+                    <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-red-600 peer-checked:bg-red-50 peer-checked:ring-2 peer-checked:ring-red-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">LSB</div>
+                      <div class="text-sm text-slate-600">Spatial Stego</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="method" value="dct" class="sr-only peer" />
+                    <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-red-600 peer-checked:bg-red-50 peer-checked:ring-2 peer-checked:ring-red-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">DCT 8&times;8</div>
+                      <div class="text-sm text-slate-600">Tahan JPEG</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="method" value="patchwork" class="sr-only peer" />
+                    <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-red-600 peer-checked:bg-red-50 peer-checked:ring-2 peer-checked:ring-red-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">Patchwork</div>
+                      <div class="text-sm text-slate-600">Wajib kunci</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="method" value="logo" class="sr-only peer" />
+                    <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-red-600 peer-checked:bg-red-50 peer-checked:ring-2 peer-checked:ring-red-500/30 transition">
+                      <div class="text-base font-bold text-slate-900">Logo 48&times;48</div>
+                      <div class="text-sm text-slate-600">Invisible Logo</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="attack-key" class="block text-base font-semibold text-slate-800 mb-2">
+                  Kata Sandi / Kunci <span class="text-sm font-normal text-slate-500">(Wajib untuk Patchwork)</span>
+                </label>
+                <div class="relative">
+                  <input id="attack-key" name="key" type="password" autocomplete="off"
+                    placeholder="Kosongkan jika tanpa kunci"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-24 text-base focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  <button type="button" data-toggle-password="attack-key"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-red-700 hover:text-red-900 px-2 py-1">
+                    Lihat
+                  </button>
+                </div>
+              </div>
+
+              <div id="attack-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold"></div>
+
+              <button type="submit" id="attack-submit-btn"
+                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 hover:-translate-y-0.5 text-white text-base font-semibold shadow-md transition">
+                Jalankan Serangan &amp; Uji Robustness
+              </button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Post-Attack MSE</div>
+                <div id="attack-mse" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div class="text-sm font-semibold text-slate-500">Post-Attack PSNR</div>
+                <div id="attack-psnr" class="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 mt-1.5">&mdash;</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-red-200/80 p-5 shadow-sm flex flex-col justify-between">
+                <div class="text-sm font-semibold text-red-700">Status Robustness</div>
+                <div id="attack-survival-badge" class="mt-2 inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 w-fit">
+                  Belum Diuji
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-5">
+              <h3 class="text-lg md:text-xl font-bold text-slate-900">Perbandingan Sebelum &amp; Sesudah Serangan</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600">Gambar Sebelum Serangan</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[220px]">
+                    <img id="attack-before-preview" alt="Sebelum Serangan" class="hidden max-h-60 object-contain" />
+                    <span id="attack-before-placeholder" class="text-sm text-slate-500">Belum ada gambar</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-sm font-semibold text-slate-600" id="attack-after-label">Hasil Degradasi</div>
+                  <div class="preview-box rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden min-h-[220px]">
+                    <img id="attack-after-preview" alt="Hasil Serangan" class="hidden max-h-60 object-contain" />
+                    <span id="attack-after-placeholder" class="text-sm text-slate-500">Hasil serangan muncul di sini</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-4 border-t border-slate-100">
+                <label class="text-base font-semibold text-slate-800">Hasil Ekstraksi / Verifikasi Pasca-Serangan</label>
+                <div class="flex flex-col sm:flex-row gap-4 items-start">
+                  <div id="attack-result-box" class="flex-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-base font-mono text-slate-700 min-h-[84px]">
+                    Jalankan simulasi serangan untuk melihat apakah pesan/watermark bertahan.
+                  </div>
+                  <img id="attack-logo-preview" alt="Logo Pasca-Serangan"
+                    class="hidden w-24 h-24 rounded-xl border border-slate-700 bg-slate-900 pixelated-logo shrink-0" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 8: RINGKASAN MATERI — TEAL/INDIGO ACCENT                     -->
+      <!-- ================================================================ -->
+      <section id="tab-learn" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-teal-200/80 shadow-sm p-6 md:p-8">
+          <h2 class="text-lg md:text-xl font-bold text-slate-900">Ringkasan Materi Steganography, Watermarking &amp; Steganalysis</h2>
+          <p class="text-base text-slate-600 mt-1.5">
+            Referensi konsep kuliah Kriptografi untuk seluruh fitur Fase 1, 2, dan 3 beserta panduan lengkap di <code>docs/PANDUAN_PENGGUNAAN.md</code>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-white rounded-2xl border border-indigo-200/80 shadow-sm p-6 md:p-8 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-mono font-bold text-base">01</div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">Steganography (Teks &amp; File)</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Menyembunyikan keberadaan pesan maupun berkas (<code>.txt</code>, <code>.pdf</code>, <code>.zip</code>) di dalam media pembawa melalui paket biner terpadu <code>STG1</code> lengkap dengan checksum <strong>CRC32</strong> dan enkripsi opsional <strong>AES-256-GCM</strong>.
+            </p>
+            <div class="text-sm font-mono bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-indigo-900">
+              Flags STG1: 0x01 Shuffle | 0x02 AES-256 | 0x04 File
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-rose-200/80 shadow-sm p-6 md:p-8 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-mono font-bold text-base">02</div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">Watermarking (Patchwork &amp; Logo)</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Menyematkan bukti kepemilikan: <strong>Patchwork</strong> menaikkan/menurunkan N pasangan piksel acak (&plusmn;&delta;) yang tahan pergeseran kecerahan, sedangkan <strong>Logo 48&times;48</strong> menyematkan emblem biner yang dievaluasi dengan <strong>BER</strong> dan <strong>NC</strong>.
+            </p>
+            <div class="text-sm font-mono bg-rose-50 border border-rose-200 rounded-xl p-3 text-rose-900">
+              Patchwork Threshold: 0.85 &times; &delta; | Logo: 48&times;48 bit
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-cyan-200/80 shadow-sm p-6 md:p-8 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-800 flex items-center justify-center font-mono font-bold text-base">03</div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">Steganalysis (Bit-Plane &amp; PoV)</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Teknik mendeteksi keberadaan steganography secara visual via <strong>LSB Bit-Plane</strong> dan statistik lewat uji <strong>Chi-Square Pair-of-Values (PoV)</strong> pada pasangan intensitas <code>(2k, 2k+1)</code>.
+            </p>
+            <div class="text-sm font-mono bg-cyan-50 border border-cyan-200 rounded-xl p-3 text-cyan-900">
+              p-value tinggi di 15% baris atas = indikasi LSB berurutan
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-emerald-200/80 shadow-sm p-6 md:p-8 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-mono font-bold text-base">04</div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">LSB Multi-Media (Lossless)</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Penyisipan bit ke-0 pada piksel RGB PNG, sampel Audio PCM 16-bit WAV, dan frame Video Lossless AVI (<code>FFV1</code>). Output wajib lossless agar tidak terjadi pembulatan atau kuantisasi bit.
+            </p>
+            <div class="text-sm font-mono bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-900">
+              Format Lossless: PNG / WAV PCM / AVI FFV1
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 md:p-8 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-mono font-bold text-base">05</div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">DCT &amp; Spread Spectrum (Cox)</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Penyisipan pada domain frekuensi (koefisien 8&times;8 DCT kanal luminansi Y) memberi ketahanan jauh lebih baik terhadap kompresi JPEG moderat dibandingkan metode spasial LSB.
+            </p>
+            <div class="text-sm font-mono bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900">
+              Pair (4,3) vs (3,4) | Tahan JPEG Q=85
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-teal-200/80 shadow-sm p-6 md:p-8 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center font-mono font-bold text-base">06</div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">Fidelity, Robustness &amp; Security</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Tiga pilar evaluasi: <strong>Fidelity</strong> (MSE, PSNR, SNR), <strong>Robustness</strong> (uji JPEG, Noise, Brightness, Resize), dan <strong>Security</strong> (SHA-256 PRNG permutation + PBKDF2 + AES-256-GCM).
+            </p>
+            <div class="text-sm font-mono bg-teal-50 border border-teal-200 rounded-xl p-3 text-teal-900">
+              Trade-off: Capacity vs Fidelity vs Robustness
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-white/70 border-t border-slate-200/80 py-5 px-6 text-center text-sm text-slate-600">
+      StegoLab Edu &mdash; Laboratorium Kriptografi, Steganography, Watermarking &amp; Steganalysis (In-Memory Processing)
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
